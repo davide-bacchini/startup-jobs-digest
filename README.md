@@ -6,30 +6,27 @@
 
 ## What It Does
 
-Startup Jobs Digest is a local Python tool that runs on macOS and sends you a daily HTML email with two types of actionable intelligence:
+I built this because job hunting at startups is a mess. Positions are scattered across HN threads, niche job boards, and company career pages — and by the time you find them, you've already missed the window. Worse, the strongest signal that a company is about to hire (a fresh funding round) is buried in TechCrunch articles that most people never read.
+
+Startup Jobs Digest is a local Python tool that runs on macOS and sends a daily HTML email with two types of actionable intelligence:
 
 ### 1. Job Listings from Series A–C Startups
-Direct links to open roles at venture-backed companies, filtered for tech positions in the US at the junior/graduate level. Each listing includes the company name, exact role title, salary (when available), funding stage, and a **direct Apply button** that takes you straight to the application page.
 
-![Job Listings](docs/jobs-screenshot.png)
+Direct links to open tech roles at venture-backed companies, filtered for US-based junior/graduate positions. Each listing shows the company name, exact role title, salary (when available), funding stage, and a **direct Apply button** that links straight to the application — not the company homepage.
+
+<p align="center">
+  <img src="docs/jobs-screenshot.png" alt="Job Listings" width="600">
+</p>
 
 ### 2. Funding News & Startup Intel
-Recent funding rounds ($1M–$200M range) that signal hiring intent. When a startup raises a Series A, B, or C round, they're almost certainly about to grow their team. This section tells you **who to contact proactively** — even before roles are posted.
 
-![Funding News](docs/funding-screenshot.png)
+Recent funding rounds in the $1M–$200M range that signal hiring intent. When a startup raises a Series A, B, or C, they're almost certainly about to grow their team. This section surfaces **who to contact proactively** — even before roles are publicly posted.
 
----
+<p align="center">
+  <img src="docs/funding-screenshot.png" alt="Funding News" width="600">
+</p>
 
-## Why This Exists
-
-Job hunting at startups is fragmented. Positions are scattered across HN threads, niche job boards, and company career pages. Funding announcements — the strongest signal that a company will hire soon — are buried in TechCrunch articles.
-
-This tool solves that by:
-- **Aggregating** jobs from 6+ sources into one daily email
-- **Filtering** for your criteria (tech roles, USA, junior/grad level, Series A–C only)
-- **Surfacing funding signals** as a proxy for upcoming hiring
-- **Deduplicating** across runs so you only see genuinely new opportunities
-- **Providing direct Apply links** — not company homepages
+The tool aggregates from 6+ sources, filters for your criteria, deduplicates across runs, and delivers only genuinely new opportunities with direct Apply links every morning.
 
 ---
 
@@ -38,10 +35,10 @@ This tool solves that by:
 | Source | Type | What It Provides |
 |--------|------|-----------------|
 | **HN Jobs** | Scraping | "Who is Hiring?" monthly thread — filtered for Series A/B/C posts |
-| **YC API** | REST API | YC-backed startups currently hiring (public API) |
+| **YC API** | REST API | YC-backed startups currently hiring |
 | **Remotive** | REST API | Remote tech jobs at startups |
-| **TheHub.io** | REST API | European/US jobs filtered by funding stage |
-| **TechCrunch** | RSS | Funding news and product launches (filtered for startups) |
+| **TheHub.io** | REST API | Jobs filtered by funding stage (Series A/B/C) |
+| **TechCrunch** | RSS | Startup funding news and product launches |
 | **TechStartups.com** | Playwright | Recent funding rounds ($1M–$200M) |
 
 ---
@@ -51,7 +48,6 @@ This tool solves that by:
 - macOS (tested on macOS 13+)
 - Python 3.11+
 - [Ollama](https://ollama.ai) (optional — for AI-powered job summaries)
-- Playwright Chromium (auto-installed)
 
 ---
 
@@ -83,16 +79,15 @@ Edit `.env` with your settings:
 EMAIL_TO=you@example.com
 EMAIL_MODE=outlook_mac   # or "smtp"
 
-# Filters are built-in: USA, tech roles, junior/grad level
-# Funding stage: only Series A/B/C (hardcoded)
-
 # Optional: reduce delay for faster runs
 REQUEST_DELAY_SECONDS=0.5
 MAX_PAGES_PER_SOURCE=3
 
-# Dry run (saves HTML but doesn't send email)
+# Dry run (saves HTML locally, doesn't send email)
 DRY_RUN=false
 ```
+
+Filters are built into the pipeline: US-only, tech roles, junior/graduate level, Series A–C startups.
 
 ---
 
@@ -102,7 +97,7 @@ DRY_RUN=false
 # Full run: collect → filter → render → send email
 python -m startup_digest run-now
 
-# Just collect jobs (no email)
+# Just collect and store jobs (no email)
 python -m startup_digest scrape-only
 
 # Send last rendered digest again
@@ -124,7 +119,7 @@ python -m startup_digest schedule
                          │
 ┌────────────────────────▼────────────────────────────────┐
 │                      FILTER                              │
-│  USA only · Tech roles · Junior/Grad · Series A-C       │
+│  USA only · Tech roles · Junior/Grad · Series A–C       │
 │  Specific role title · Valid apply URL                   │
 └────────────────────────┬────────────────────────────────┘
                          │
@@ -135,31 +130,17 @@ python -m startup_digest schedule
                          │
 ┌────────────────────────▼────────────────────────────────┐
 │                 RENDER & DELIVER                         │
-│  Jinja2 HTML template → Outlook/SMTP email              │
+│  Jinja2 HTML email → Outlook or SMTP                    │
 └─────────────────────────────────────────────────────────┘
 ```
-
----
-
-## Daily Scheduler (launchd)
-
-To run automatically every morning:
-
-```bash
-python -m startup_digest schedule
-```
-
-Or configure a macOS launchd plist for background execution (see `README` scheduling section in the full docs).
 
 ---
 
 ## Running Tests
 
 ```bash
-pytest tests/ -m "not smoke" --cov=startup_digest
+pytest tests/ -m "not smoke"
 ```
-
-Coverage target: ≥ 85%.
 
 ---
 

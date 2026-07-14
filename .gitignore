@@ -23,6 +23,8 @@ logs/app.log*
 # IDE
 .vscode/
 .idea/
+.kiro/
 
 # OS
 .DS_Store
+.coverage
