@@ -6,13 +6,13 @@
 
 ## What It Does
 
-I built this because job hunting at startups is a mess. Positions are scattered across HN threads, niche job boards, and company career pages — and by the time you find them, you've already missed the window. Worse, the strongest signal that a company is about to hire (a fresh funding round) is buried in TechCrunch articles that most people never read.
+I built this because job hunting at startups is a mess, given that the positions are scattered across HN threads, niche job boards, and company career pages. By the time you find the position you are interested in, you've already missed the window. Worse, the strongest signal that a company is about to hire (a fresh funding round) is buried in TechCrunch articles that most people never read.
 
 Startup Jobs Digest is a local Python tool that runs on macOS and sends a daily HTML email with two types of actionable intelligence:
 
 ### 1. Job Listings from Series A–C Startups
 
-Direct links to open tech roles at venture-backed companies, filtered for US-based junior/graduate positions. Each listing shows the company name, exact role title, salary (when available), funding stage, and a **direct Apply button** that links straight to the application — not the company homepage.
+Direct links to open tech roles at venture-backed companies, filtered for US-based junior/graduate positions. Each listing shows the company name, exact role title, salary (when available), funding stage, and a **direct Apply button** that links straight to the application.
 
 <p align="center">
   <img src="docs/jobs-screenshot.png" alt="Job Listings" width="600">
@@ -20,7 +20,7 @@ Direct links to open tech roles at venture-backed companies, filtered for US-bas
 
 ### 2. Funding News & Startup Intel
 
-Recent funding rounds in the $1M–$200M range that signal hiring intent. When a startup raises a Series A, B, or C, they're almost certainly about to grow their team. This section surfaces **who to contact proactively** — even before roles are publicly posted.
+Recent funding rounds in the $1M–$200M range that signal hiring intent. When a startup raises a Series A, B, or C, they're almost certainly about to grow their team. This section surfaces **who to contact proactively** even before roles are publicly posted.
 
 <p align="center">
   <img src="docs/funding-screenshot.png" alt="Funding News" width="600">
