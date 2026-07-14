@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "startup-digest"
+version = "0.1.0"
+description = "Daily Startup Jobs Digest — local macOS email newsletter aggregator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["startup", "jobs", "digest", "newsletter", "ollama"]
+
+dependencies = [
+    "requests>=2.32.3",
+    "beautifulsoup4>=4.12.3",
+    "lxml>=5.3.0",
+    "pydantic>=2.10.6",
+    "pydantic-settings>=2.7.1",
+    "python-dotenv>=1.0.1",
+    "apscheduler>=3.10.4",
+    "jinja2>=3.1.5",
+    "loguru>=0.7.3",
+    "rapidfuzz>=3.12.1",
+    "pandas>=2.2.3",
+    "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis>=6.130.5",
+    "pytest>=8.3.5",
+    "pytest-cov>=6.0.0",
+    "responses>=0.25.3",
+]
+
+[project.scripts]
+startup-digest = "startup_digest.__main__:main"
+
+[project.entry-points."console_scripts"]
+startup-digest = "startup_digest.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["startup_digest*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=startup_digest --cov-report=term-missing"
+markers = [
+    "smoke: smoke tests (deselect with '-m not smoke')",
+    "integration: integration tests requiring real network access",
+]
+
+[tool.coverage.run]
+source = ["startup_digest"]
+omit = [
+    "startup_digest/scheduler.py",
+    "startup_digest/templates/*",
+]
+
+[tool.coverage.report]
+fail_under = 85

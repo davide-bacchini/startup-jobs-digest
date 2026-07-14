@@ -1,0 +1,15 @@
+# config.yaml — startup-digest source configuration
+#
+# GitHub-hosted job list repositories to scrape.
+# Each entry requires: name, owner, repo, path
+
+github_sources:
+  - name: "SimplifyJobs Summer 2026 Internships"
+    owner: "SimplifyJobs"
+    repo: "Summer2026-Internships"
+    path: "README.md"
+
+  - name: "SimplifyJobs New Grad 2025"
+    owner: "SimplifyJobs"
+    repo: "New-Grad-Positions"
+    path: "README.md"

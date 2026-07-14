@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+
+# Data (local DB and cache)
+data/startup_jobs.db
+data/cache/
+
+# Output (generated digests)
+output/*.html
+
+# Logs
+logs/app.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store

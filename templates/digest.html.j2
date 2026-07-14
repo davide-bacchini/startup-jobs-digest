@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ subject_line }}</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; background: #f0f2f5; color: #1a1a1a; }
+    .wrapper { max-width: 680px; margin: 0 auto; padding: 24px 16px; }
+
+    /* Header */
+    .header { background: #0f172a; color: #fff; border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; }
+    .header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 13px; color: #94a3b8; }
+    .stats { display: flex; gap: 40px; margin-top: 16px; justify-content: flex-start; }
+    .stat { text-align: center; min-width: 80px; }
+    .stat .n { font-size: 26px; font-weight: 800; color: #60a5fa; display: block; }
+    .stat .l { font-size: 11px; color: #94a3b8; margin-top: 4px; display: block; }
+
+    /* Section */
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin: 24px 0 10px; padding-left: 4px; }
+
+    /* Job card */
+    .job { background: #fff; border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .job-info { flex: 1; min-width: 0; }
+    .company { font-size: 15px; font-weight: 700; color: #0f172a; }
+    .role { font-size: 14px; color: #334155; margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+    .badge-stage { background: #fef3c7; color: #92400e; }
+    .badge-stage.series-a { background: #d1fae5; color: #065f46; }
+    .badge-stage.series-b { background: #dbeafe; color: #1e40af; }
+    .badge-stage.series-c { background: #ede9fe; color: #5b21b6; }
+    .badge-remote { background: #f0fdf4; color: #166534; }
+    .badge-onsite { background: #fff7ed; color: #9a3412; }
+    .badge-source { background: #f1f5f9; color: #475569; }
+    .salary { font-size: 13px; font-weight: 600; color: #059669; margin-top: 6px; }
+    .apply-btn { display: inline-block; background: #2563eb; color: #fff !important; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 7px; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+    .apply-btn:hover { background: #1d4ed8; }
+    .apply-none { display: inline-block; background: #e2e8f0; color: #94a3b8 !important; font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 7px; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+
+    /* Funded companies */
+    .funded { background: #fff; border-radius: 10px; padding: 14px 18px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-left: 3px solid #f59e0b; }
+    .funded-name { font-size: 14px; font-weight: 700; color: #0f172a; }
+    .funded-meta { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .funded-meta b { color: #334155; }
+    .funded-link { font-size: 12px; color: #2563eb; text-decoration: none; }
+
+    /* Source counts */
+    .source-row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+    .source-row:last-child { border-bottom: none; }
+    .source-name { color: #475569; }
+    .source-count { font-weight: 700; color: #0f172a; }
+
+    /* Footer */
+    .footer { text-align: center; font-size: 11px; color: #94a3b8; margin-top: 28px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+
+    @media (max-width: 500px) {
+      .job-top { flex-direction: column; }
+      .apply-btn, .apply-none { width: 100%; text-align: center; margin-top: 10px; }
+      .stats { flex-wrap: wrap; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>{{ subject_line }}</h1>
+    <p>Generated {{ run_date }}</p>
+    <div class="stats">
+      <div class="stat">
+        <span class="n">{{ summary.new_jobs_count }}</span>
+        <span class="l">New Jobs</span>
+      </div>
+      <div class="stat">
+        <span class="n">{{ (new_jobs | length) + (funded_jobs | length) + (other_jobs | length) }}</span>
+        <span class="l">Total Jobs</span>
+      </div>
+      <div class="stat">
+        <span class="n">{{ funded_companies | length }}</span>
+        <span class="l">Funded Cos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW JOBS -->
+  {% set all_jobs_list = new_jobs + funded_jobs + other_jobs %}
+  {% if all_jobs_list %}
+  <div class="section-title">💼 Startup Jobs — Series A / B / C</div>
+
+  {% for job in all_jobs_list %}
+  <div class="job">
+    <div class="job-top">
+      <div class="job-info">
+        <div class="company">{{ job.company_name }}</div>
+        <div class="role">{{ job.role_title }}</div>
+        <div class="badges">
+          {% if job.is_new %}<span class="badge" style="background:#dcfce7;color:#15803d">✨ New</span>{% endif %}
+          {% if job.funding_stage and job.funding_stage != 'Unknown' %}
+            {% set stage_lower = job.funding_stage | lower %}
+            {% if 'series a' in stage_lower or 'series-a' in stage_lower %}
+              <span class="badge badge-stage series-a">Series A</span>
+            {% elif 'series b' in stage_lower or 'series-b' in stage_lower %}
+              <span class="badge badge-stage series-b">Series B</span>
+            {% elif 'series c' in stage_lower or 'series-c' in stage_lower %}
+              <span class="badge badge-stage series-c">Series C</span>
+            {% else %}
+              <span class="badge badge-stage">{{ job.funding_stage }}</span>
+            {% endif %}
+          {% endif %}
+          {% if job.remote_policy == 'remote' %}<span class="badge badge-remote">🌍 Remote</span>
+          {% elif job.remote_policy == 'hybrid' %}<span class="badge badge-remote">🏠 Hybrid</span>
+          {% elif job.remote_policy == 'on-site' %}<span class="badge badge-onsite">🏢 Onsite</span>{% endif %}
+          {% if job.location %}<span class="badge badge-source">📍 {{ job.location | truncate(25, true, '…') }}</span>{% endif %}
+          <span class="badge badge-source">{{ job.source }}</span>
+        </div>
+        {% if job.salary %}<div class="salary">💵 {{ job.salary }}</div>{% endif %}
+      </div>
+      {% if job.apply_url %}
+        <a href="{{ job.apply_url }}" class="apply-btn">Apply →</a>
+      {% elif job.source_url %}
+        <a href="{{ job.source_url }}" class="apply-none">View ↗</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+
+  {% else %}
+  <div class="section-title">💼 Startup Jobs</div>
+  <p style="color:#94a3b8; font-size:14px; padding: 12px 4px;">No job postings found for this run.</p>
+  {% endif %}
+
+  <!-- RECENTLY FUNDED COMPANIES / NEWS -->
+  {% if funded_companies %}
+  <div class="section-title">🚀 Funding News &amp; Startup Intel</div>
+  {% for company in funded_companies %}
+  <div class="funded">
+    <div class="funded-name">{{ company.name }}</div>
+    <div class="funded-meta">
+      {% if company.funding_round %}<b>{{ company.funding_round }}</b>{% endif %}
+      {% if company.funding_amount %} · {{ company.funding_amount }}{% endif %}
+      {% if company.funding_date %} · {{ company.funding_date }}{% endif %}
+    </div>
+    {% if company.investors %}<div class="funded-meta" style="margin-top:2px;">🏦 {{ company.investors | truncate(80, true, '…') }}</div>{% endif %}
+    {% if company.industry %}<div class="funded-meta" style="margin-top:2px;">🏷 {{ company.industry }}</div>{% endif %}
+    <div style="margin-top:6px;">
+      {% if company.website %}<a href="{{ company.website }}" class="funded-link">🌐 Website</a> {% endif %}
+      {% if company.article_url %}<a href="{{ company.article_url }}" class="funded-link">📰 Article</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <!-- SOURCE COUNTS -->
+  {% if source_counts %}
+  <div class="section-title">📊 Sources</div>
+  <div style="background:#fff; border-radius:10px; padding:12px 18px; border:1px solid #e2e8f0;">
+    {% for source, count in source_counts.items() %}
+    <div class="source-row">
+      <span class="source-name">{{ source }}</span>
+      <span class="source-count">{{ count }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="footer">Daily Startup Jobs Digest · {{ run_date }} · Powered by local Ollama</div>
+</div>
+</body>
+</html>
